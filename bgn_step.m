@@ -6,7 +6,7 @@ function [terminated, sgis] = bgn_step(freq, amp, sim_time)
     if freq > 0
         pulse_ano = amp * ones(1, 15);
         pulse_cat = amp * -ones(1, 15);
-        skip_size = int64(1000/freq) * 100;
+        skip_size = int64(100000/freq);
         for p=0:1:int64(freq/(100000/sim_time))
             dbs(p*skip_size+1:p*skip_size+15) = pulse_ano;
             dbs(p*skip_size+16:p*skip_size+30) = pulse_cat;
